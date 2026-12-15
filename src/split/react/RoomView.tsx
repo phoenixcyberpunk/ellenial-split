@@ -24,13 +24,16 @@ export type RoomViewProps = {
   onGone: () => void
   /** Called with the room's name once known, e.g. to remember it on the phone. */
   onName?: (name: string) => void
-  /** Extra content for the More sheet, from the host (the standalone app puts its Auto/Light/Dark switch here). */
+  /** Extra content for the More sheet, from the host. */
   moreExtra?: ReactNode
+  /** The host's own header in place of the module's top bar (the standalone app's two-row Ellenial header).
+   *  `open` opens the room's People, Invite or More sheet. */
+  head?: (h: { title: string; live: boolean; liveText: string; open: (s: 'people' | 'invite' | 'more') => void; labels: { people: string; invite: string; more: string } }) => ReactNode
 }
 
 type Sheet = null | 'add' | 'edit' | 'settle' | 'people' | 'invite' | 'more' | 'payback'
 
-export function RoomView({ room, link, myId, onMyId, onExit, onGone, onName, moreExtra }: RoomViewProps) {
+export function RoomView({ room, link, myId, onMyId, onExit, onGone, onName, moreExtra, head }: RoomViewProps) {
   const { backend, copy, locale } = useSplit()
   const c = copy.room
   const { loaded, status, live, reload } = useRoom(backend, room)
@@ -96,6 +99,7 @@ export function RoomView({ room, link, myId, onMyId, onExit, onGone, onName, mor
 
   return (
     <div className="sp-screen sp-room">
+      {head ? head({ title: state.info.data.name, live, liveText: live ? c.live : c.offline, open: setSheet, labels: { people: c.people, invite: c.invite, more: c.more } }) : (
       <header className="sp-top">
         <button type="button" className="sp-icon-btn" onClick={onExit} aria-label={copy.common.back}><Icon name="back" /></button>
         <div className="sp-top-title">
@@ -106,6 +110,7 @@ export function RoomView({ room, link, myId, onMyId, onExit, onGone, onName, mor
         <button type="button" className="sp-icon-btn" onClick={() => setSheet('invite')} aria-label={c.invite}><Icon name="share" /></button>
         <button type="button" className="sp-icon-btn" onClick={() => setSheet('more')} aria-label={c.more}><Icon name="more" /></button>
       </header>
+      )}
 
       {settledUntil ? (
         <div className="sp-banner">

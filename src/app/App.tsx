@@ -1,16 +1,15 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
-  RoomView, SplitProvider, splitCopy, splitCopySv, forgetRoom, longId, openRoom, readRoomRef, rememberRoom, rememberedRoom, roomLink, shortId,
+  Icon, RoomView, SplitProvider, splitCopy, splitCopySv, forgetRoom, longId, openRoom, readRoomRef, rememberRoom, rememberedRoom, roomLink, shortId,
   type OpenRoom,
 } from '../split'
 import { supabase } from './supabase'
 import { shareOrigin } from './config'
 import { Home } from './Home'
 import { CreateRoom } from './CreateRoom'
-import { ThemeRow } from './ThemeSwitch'
-import { LangRow } from './LangSwitch'
+import { AppHead } from './AppHead'
 import { appCopy, setAppCopy } from './copy'
-import { LangCtx, initialLang, saveLang, type Lang } from './lang'
+import { LangCtx, clearLang, initialLang, saveLang, type Lang } from './lang'
 
 /*
   Three screens: Home (/), Create (/new), Room (/r).
@@ -43,7 +42,12 @@ export function App() {
   const [room, setRoom] = useState<OpenRoom | null>(null)
   const [myId, setMyId] = useState<string | null>(null)
   const [lang, setLangState] = useState<Lang>(() => { const l = initialLang(); setAppCopy(l); return l })
-  const setLang = useCallback((l: Lang) => { setAppCopy(l); saveLang(l); setLangState(l) }, [])
+  const setLang = useCallback((pick: Lang | 'auto') => {
+    // Auto (Settings) forgets the saved choice, so the phone's language decides again.
+    if (pick === 'auto') clearLang(); else saveLang(pick)
+    const l = pick === 'auto' ? initialLang() : pick
+    setAppCopy(l); setLangState(l)
+  }, [])
   useEffect(() => { document.documentElement.lang = lang }, [lang])
   const langValue = useMemo(() => ({ lang, setLang }), [lang, setLang])
 
@@ -94,7 +98,22 @@ export function App() {
           onName={(name) => rememberRoom({ roomId: room.roomId, secret: route.secret, name })}
           onExit={() => go('/')}
           onGone={() => { forgetRoom(room.roomId); go('/', true) }}
-          moreExtra={<><LangRow /><ThemeRow /></>}
+          head={({ title, live, liveText, open, labels }) => (
+            <>
+              <AppHead
+                onBack={() => go('/')}
+                right={<>
+                  <button type="button" className="sp-icon-btn" onClick={() => open('people')} aria-label={labels.people}><Icon name="people" /></button>
+                  <button type="button" className="sp-icon-btn" onClick={() => open('invite')} aria-label={labels.invite}><Icon name="share" /></button>
+                </>}
+                roomItems={[{ label: appCopy.settings.roomMore, onclick: () => open('more') }]}
+              />
+              <div className="sp-top-title app-room-title">
+                <h1>{title}</h1>
+                <span className={`sp-live${live ? ' is-live' : ''}`}>{liveText}</span>
+              </div>
+            </>
+          )}
         />
       ) : (
         <div className="sp-screen sp-center-screen" aria-busy="true"><span className="sp-spinner" aria-label={appCopy.common.loading} /></div>

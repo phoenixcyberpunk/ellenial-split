@@ -44,6 +44,11 @@ const en = {
     autoHint: 'Follows your phone',
   },
   language: 'Language',
+  settings: {
+    title: 'Settings', done: 'Done', close: 'Close', saved: 'Saved on this phone only.', hint: 'Auto follows your phone.',
+    langLabels: { auto: 'Auto', sv: 'Svenska', en: 'English' },
+    room: 'This room', roomMore: 'Privacy, forget or delete the room',
+  },
   footer: {
     drawn: 'Drawn',
     made: ' and designed by me, coded with the help of AI.',
@@ -100,6 +105,11 @@ const sv: AppCopy = {
     autoHint: 'Följer telefonen',
   },
   language: 'Språk',
+  settings: {
+    title: 'Inställningar', done: 'Klar', close: 'Stäng', saved: 'Sparas bara på den här telefonen.', hint: 'Auto följer din telefon.',
+    langLabels: { auto: 'Auto', sv: 'Svenska', en: 'English' },
+    room: 'Rummet', roomMore: 'Integritet, glöm eller ta bort rummet',
+  },
   footer: {
     drawn: 'Ritat',
     made: ' och designat av mig, kodat med hjälp av AI.',

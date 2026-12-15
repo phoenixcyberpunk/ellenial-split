@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Button, Icon, LIMITS, SplitError, createRoom, rememberRoom, useSplit, type Currency } from '../split'
 import { appCopy } from './copy'
+import { AppHead } from './AppHead'
 
 /** One currency for now (decided 9 Nov). The module still supports others for later. */
 const APP_CURRENCY: Currency = 'SEK'
@@ -30,9 +31,7 @@ export function CreateRoom({ onBack, onCreated }: { onBack: () => void; onCreate
 
   return (
     <form className="sp-screen" onSubmit={(e) => { e.preventDefault(); void create() }}>
-      <header className="sp-top">
-        <button type="button" className="sp-icon-btn" onClick={onBack} aria-label={appCopy.common.back}><Icon name="back" /></button>
-      </header>
+      <AppHead onBack={onBack} />
       <h1 className="sp-title">{c.title}</h1>
       <label className="sp-field">
         <span className="sp-label">{c.roomName}</span>

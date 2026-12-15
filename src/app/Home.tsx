@@ -2,9 +2,7 @@ import { useState } from 'react'
 import { Button, Icon, readRoomRef, rememberedRooms, type RoomRef } from '../split'
 import { appCopy } from './copy'
 import { config } from './config'
-import { Logo } from './Logo'
-import { ThemeSwitch } from './ThemeSwitch'
-import { LangSwitch } from './LangSwitch'
+import { AppHead } from './AppHead'
 
 export function Home({ badLink, onNew, onOpen }: { badLink: boolean; onNew: () => void; onOpen: (ref: RoomRef) => void }) {
   const c = appCopy.home
@@ -20,8 +18,8 @@ export function Home({ badLink, onNew, onOpen }: { badLink: boolean; onNew: () =
 
   return (
     <div className="sp-screen app-home">
+      <AppHead />
       <header className="app-hero">
-        <Logo />
         <h1 className="sp-title">{c.title}</h1>
         <p className="sp-muted">{c.lead}</p>
       </header>
@@ -63,7 +61,6 @@ export function Home({ badLink, onNew, onOpen }: { badLink: boolean; onNew: () =
           <p>{appCopy.footer.counter}</p>
           <p><a href={config.brandUrl}>{appCopy.footer.by}</a> · <a href={config.repoUrl}>{appCopy.footer.source}</a> · <a href="https://ellenial.app/thanks">{appCopy.footer.thanks}</a> · <a href={appCopy.footer.feedbackUrl}>{appCopy.footer.feedback}</a></p>
         </div>
-        <div className="ell-controls"><LangSwitch /><ThemeSwitch /></div>
       </footer>
 
       <div className="sp-dock">
